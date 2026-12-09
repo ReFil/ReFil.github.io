@@ -50,6 +50,9 @@
                 <p>
                     After getting the GPIO and SPI traits wired up I then needed to get the ISO14443 library plugged in to it, which was another layer of impl in a new mod file. Only then could I start trying go poll the UID of the card. 
                 </p>
+                <p>
+                    Adafruit had contradictory information about the IC used, referring to it as the G8 variant in some documentation and the G6 in others. I'm pretty sure it is actually the G6, which has 32kb of fast flash, 10kb of ram and another 192kb of extra flash. Rust programs take up a lot of flash, so I had to tell it to use the extra flash as code storage. This is permissible, the ch32v203 has some sort of XIP support for reading from this flash. According to the datasheet you have to enable the so called "Enhanced read mode", which after some hunting turned out to be already enabled, so all it took was changing how the linker script allocated the two flash areas. I probably should take more care to place the functions that need the speed on the fast flash but it hasn't cropped up problems yet. The 10kb of ram is a bit challenging, especially if I need to buffer long packets, but I dont have a picture of the current ram usage so it's fine.
+                </p>
 
                 <h3>CTAPHID</h3>
                 <p>
